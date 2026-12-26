@@ -3,8 +3,9 @@
 Aim an EMEET PIXY webcam from ROS 2: pan, tilt, zoom and exposure, over plain V4L2. No vendor driver, no `v4l-utils`, Python standard
 library plus ROS. This is not the Charmed Labs Pixy2, and it is not made or endorsed by EMEET.
 
-**Status: not yet tried on a real PIXY.** The tests run against a fake camera (and a fake kernel for the probe), under ROS 2 Lyrical.
-Built for Humble, not yet run there. The direction of pan and tilt is assumed from the UVC convention: check it with a small move.
+**Status: the probe has run on a real PIXY ([results](docs/probe-results.md)); nothing has moved it yet.** The tests run against a fake
+camera (and a fake kernel for the probe), under ROS 2 Lyrical. Built for Humble, not yet run there. The direction of pan and tilt is
+assumed from the UVC convention: check it with a small move.
 
 ## See what your camera offers
 
