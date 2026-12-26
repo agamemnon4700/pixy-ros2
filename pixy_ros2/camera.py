@@ -40,10 +40,10 @@ class Stopped(Exception):
 
 
 class Camera:
-    def __init__(self, device, limits=DEFAULT_LIMITS, rate_deg_s=DEFAULT_RATE_DEG_S, pan_sign=-1, tilt_sign=1, extra_stop_files=()):
+    def __init__(self, device, limits=DEFAULT_LIMITS, rate_deg_s=DEFAULT_RATE_DEG_S, pan_sign=1, tilt_sign=1, extra_stop_files=()):
         """device: a probe.V4L2Device or anything with controls(), get(), set(), close().
-        pan_sign, tilt_sign: +1 or -1, camera units to our degrees. The defaults follow the UVC convention (camera: positive pan = clockwise
-        seen from above = to its right; positive tilt = up). Not verified on a PIXY: check with a small move and flip if wrong."""
+        pan_sign, tilt_sign: +1 or -1, camera units to our degrees. Pan: on our PIXY, positive camera units turn it to its LEFT (watched
+        2026-12-25), the opposite of the UVC convention. Tilt: assumed positive = up; not yet checked."""
         if pan_sign not in (-1, 1) or tilt_sign not in (-1, 1):
             raise ValueError("pan_sign and tilt_sign must be 1 or -1")
         if not 0 < rate_deg_s <= MAX_RATE_DEG_S:

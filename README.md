@@ -4,8 +4,8 @@ Aim an EMEET PIXY webcam from ROS 2: pan, tilt, zoom and exposure, over plain V4
 library plus ROS. This is not the Charmed Labs Pixy2, and it is not made or endorsed by EMEET.
 
 **Status: the probe has run on a real PIXY ([results](docs/probe-results.md)); one small pan move has run.** The tests run against a fake
-camera (and a fake kernel for the probe); all 34 pass under ROS 2 Humble on a Raspberry Pi 4 and under Lyrical. The direction of pan and tilt is
-assumed from the UVC convention: not yet confirmed by eye: check it with a small move.
+camera (and a fake kernel for the probe); all 34 pass under ROS 2 Humble on a Raspberry Pi 4 and under Lyrical. On our camera, positive
+camera pan units turn it to its left (watched once), so `pan_sign` defaults to 1. Tilt direction is assumed: check it with a small move.
 
 ## See what your camera offers
 
@@ -35,7 +35,7 @@ Your user needs access to `/dev/video*` (usually the `video` group).
 | `pixy/stop` | `std_srvs/Trigger` | drop the current target |
 
 Start-up parameters: `device`, `pan_min`, `pan_max` (-60, 60), `tilt_min`, `tilt_max` (-30, 30), `max_speed` (20 degrees a second, at
-most 60), `pan_sign` (-1), `tilt_sign` (1), `stop_file`.
+most 60), `pan_sign` (1), `tilt_sign` (1), `stop_file`.
 
 Picture parameters, settable while running; left unset, the camera is not touched: `auto_exposure`, `exposure` (units of 100 µs),
 `brightness`, `contrast`, `saturation`, `gain`, `backlight_compensation`, `auto_white_balance`, `zoom`.

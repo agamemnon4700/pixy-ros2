@@ -18,7 +18,8 @@ Read-only run of `pixy_ros2/probe.py`, 2026-12-25. Nothing was moved and no soun
 ## First move
 
 Same day, supervised, through `Camera.move_to` at 10 degrees a second: pan 0 to +10 and back. The camera reported 0, 10.0, 0; not clamped;
-it stayed on USB and `get_throttled` read 0x0. Which way it physically turned has **not** been confirmed, so `pan_sign` is still assumed.
+it stayed on USB and `get_throttled` read 0x0. The owner watched it: it turned to its **right** first, although +10 was meant to be
+left. So positive camera pan units are its left, and the `pan_sign` default was changed from -1 to 1. Not re-run since the change.
 
-Not measured yet: direction signs, any tilt move, its own top speed, settling time, power while moving fast or with servos working, pixels per degree,
+Not measured yet: tilt direction, any tilt move, its own top speed, settling time, power while moving fast or with servos working, pixels per degree,
 and whether the microphone records.

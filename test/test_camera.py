@@ -34,14 +34,14 @@ def test_nothing_moves_until_asked():
 def test_signs_positive_pan_is_left_positive_tilt_is_up():
     device, camera = make()
     assert move(camera, 10, 5) == (10.0, 5.0, False)
-    assert device.values[PAN] == -36000 and device.values[TILT] == 18000
+    assert device.values[PAN] == 36000 and device.values[TILT] == 18000
     assert camera.position() == (10.0, 5.0)
 
 
 def test_signs_can_be_flipped():
-    device, camera = make(pan_sign=1, tilt_sign=-1)
+    device, camera = make(pan_sign=-1, tilt_sign=-1)
     move(camera, 10, 5)
-    assert device.values[PAN] == 36000 and device.values[TILT] == -18000
+    assert device.values[PAN] == -36000 and device.values[TILT] == -18000
 
 
 @pytest.mark.parametrize("pan,tilt,want", [(500, 0, (60.0, 0.0)), (-500, 90, (-60.0, 30.0)), (0, -90, (0.0, -30.0))])
@@ -75,7 +75,7 @@ def test_a_stalled_caller_does_not_jump():
     device, camera = make(rate_deg_s=20.0)
     camera.set_target(30, 0)
     camera.step(60.0)
-    assert device.values[PAN] == -2 * 3600
+    assert device.values[PAN] == 2 * 3600
 
 
 def test_step_smaller_than_the_control_step_still_arrives():
@@ -84,8 +84,8 @@ def test_step_smaller_than_the_control_step_still_arrives():
     for _ in range(100):
         if camera.step(0.05):
             break
-    assert device.values[PAN] == -3 * 3600
-    assert [v for c, v in device.writes if c == PAN] == [-3600, -7200, -10800]
+    assert device.values[PAN] == 3 * 3600
+    assert [v for c, v in device.writes if c == PAN] == [3600, 7200, 10800]
 
 
 @pytest.mark.parametrize("name", ["stop", "estop"])
@@ -139,7 +139,7 @@ def test_guard_can_stop_a_blocking_move():
 
     with pytest.raises(RuntimeError):
         move(camera, 30, 0, guard=guard)
-    assert 0 > device.values[PAN] >= -3 * 3600 and not camera.moving
+    assert 0 < device.values[PAN] <= 3 * 3600 and not camera.moving
 
 
 @pytest.mark.parametrize("bad", [math.nan, math.inf, -math.inf])

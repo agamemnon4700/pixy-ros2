@@ -37,7 +37,7 @@ class PixyNode(Node):
                 (self.declare_parameter("tilt_min", cam.DEFAULT_LIMITS[1][0]).value, self.declare_parameter("tilt_max", cam.DEFAULT_LIMITS[1][1]).value),
             ),
             "rate_deg_s": self.declare_parameter("max_speed", cam.DEFAULT_RATE_DEG_S).value,
-            "pan_sign": self.declare_parameter("pan_sign", -1).value,
+            "pan_sign": self.declare_parameter("pan_sign", 1).value,
             "tilt_sign": self.declare_parameter("tilt_sign", 1).value,
             "extra_stop_files": (self.declare_parameter("stop_file", "").value,),
         }
